@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProstoCraft - Minecraft Сервер{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" 
+                     alt="ProstoCraft Logo" 
+                     style="height: 40px; width: auto;">
+                <h2 style="margin: 0;">ProstoCraft</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('servers') }}" class="nav-link">Серверы</a>
+                <a href="{{ url_for('privileges') }}" class="nav-link">Привилегии</a>
+                <a href="{{ url_for('rules') }}" class="nav-link">Правила</a>
+                {% if user %}
+                    <span class="nav-user">Привет, {{ user }}!</span>
+                    <a href="{{ url_for('profile') }}" class="nav-link">👤 Профиль</a>
+                    <a href="{{ url_for('deposit') }}" class="nav-link">💳 Пополнить</a>
+                    <a href="{{ url_for('logout') }}" class="nav-link">Выйти</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-link">Войти</a>
+                    <a href="{{ url_for('register') }}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 ProstoCraft. Все права защищены.</p>
+            <p>IP сервера: {{ server.ip if server else 'mc.prostocraft.ru' }}</p>
+        </div>
+    </footer>
+</body>
+</html>

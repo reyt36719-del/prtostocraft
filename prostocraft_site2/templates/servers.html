@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Серверы - ProstoCraft{% endblock %}
+
+{% block content %}
+<div class="servers-page">
+    <div class="container">
+        <h1>Наши серверы</h1>
+        
+        <div class="servers-list">
+            {% for server in servers %}
+            <div class="server-card">
+                <div class="server-header">
+                    <h3>{{ server.name }}</h3>
+                    <span class="status online">Online</span>
+                </div>
+                <div class="server-info">
+                    <p><strong>IP:</strong> {{ server.ip }}</p>
+                    <p><strong>Версия:</strong> {{ server.version }}</p>
+                    <p><strong>Игроки:</strong> {{ server.online }}/{{ server.max }}</p>
+                </div>
+                <div class="server-actions">
+                    <button class="btn btn-copy" data-ip="{{ server.ip }}">
+                        Скопировать IP
+                    </button>
+                    {% if user %}
+                        <a href="{{ url_for('connect_main') }}" class="btn btn-primary">
+                            Подключиться
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
+                            Войти для подключения
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const copyButtons = document.querySelectorAll('.btn-copy');
+    
+    copyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const ip = this.getAttribute('data-ip');
+            navigator.clipboard.writeText(ip).then(() => {
+                const originalText = this.textContent;
+                this.textContent = 'Скопировано!';
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 2000);
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

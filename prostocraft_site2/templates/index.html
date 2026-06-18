@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - ProstoCraft{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Добро пожаловать на ProstoCraft!</h1>
+        <p class="server-ip">IP: {{ server.ip }}</p>
+        <p class="server-desc">{{ server.description }}</p>
+        
+        <div class="server-stats">
+            <div class="stat">
+                <span class="stat-value">{{ server.online_players }}/{{ server.max_players }}</span>
+                <span class="stat-label">Игроков онлайн</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ server.version }}</span>
+                <span class="stat-label">Версия</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('connect_main') }}" class="btn btn-primary">Подключиться</a>
+            <a href="{{ url_for('privileges') }}" class="btn" style="background: #9f7aea; color: white;">Привилегии</a>
+            <a href="{{ url_for('donate') }}" class="btn btn-success">Поддержать</a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2>Почему выбирают нас?</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>🚀 Высокий аптайм</h3>
+                <p>Стабильная работа 24/7</p>
+            </div>
+            <div class="feature">
+                <h3>👥 Дружное комьюнити</h3>
+                <p>Активные и доброжелательные игроки</p>
+            </div>
+            <div class="feature">
+                <h3>🛡️ Защита от гриферов</h3>
+                <p>Надежная система защиты</p>
+            </div>
+            <div class="feature">
+                <h3>🎮 Ванильный геймплей</h3>
+                <p>Чистый Minecraft без лишних модов</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

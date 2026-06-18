@@ -1,0 +1,40 @@
+import sqlite3
+import os
+
+print("=== Проверка базы данных ===")
+
+# Проверяем существует ли файл базы
+if not os.path.exists('users.db'):
+    print("❌ Файл users.db не найден!")
+    print("Сначала зарегистрируйтесь на сайте чтобы создать базу")
+else:
+    print("✅ Файл users.db найден")
+    
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+    
+    # Проверим какие таблицы есть
+    c.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    tables = c.fetchall()
+    print("Таблицы в базе:", tables)
+    
+    # Если таблица users есть - посмотрим данные
+    if ('users',) in tables:
+        c.execute('SELECT * FROM users')
+        users = c.fetchall()
+        
+        if users:
+            print("\n=== Зарегистрированные пользователи ===")
+            for user in users:
+                print(f"ID: {user[0]}, Логин: {user[1]}, Пароль: {user[2][:20]}..., Email: {user[3]}")
+        else:
+            print("❌ В таблице users нет данных")
+    else:
+        print("❌ Таблица users не найдена!")
+    
+    conn.close()
+
+print("\nДля создания базы:")
+print("1. Запустите сервер: python app.py")
+print("2. Откройте http://localhost:5000")
+print("3. Нажмите 'Регистрация' и создайте аккаунт")

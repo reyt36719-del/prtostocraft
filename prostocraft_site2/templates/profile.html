@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет - ProstoCraft{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="container">
+        <h1>👤 Личный кабинет</h1>
+        
+        <div class="profile-grid">
+            <div class="profile-card">
+                <h2>Информация</h2>
+                <div class="profile-info">
+                    <p><strong>Имя:</strong> {{ username }}</p>
+                    <p><strong>Email:</strong> {{ email or 'Не указан' }}</p>
+                    <p><strong>💰 Баланс:</strong> {{ balance }} ₽</p>
+                </div>
+                
+                <div style="margin-top: 1rem;">
+                    <a href="{{ url_for('deposit') }}" class="btn btn-primary" style="width: 100%; text-align: center; display: block; padding: 12px;">
+                        💳 Пополнить баланс
+                    </a>
+                </div>
+            </div>
+            
+            <div class="profile-card">
+                <h2>⭐ Мои привилегии</h2>
+                {% if privileges %}
+                    <div class="privilege-list">
+                        {% for priv in privileges %}
+                            <span class="privilege-tag">{{ priv }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: #718096;">У вас пока нет привилегий</p>
+                    <a href="{{ url_for('privileges') }}" class="btn btn-primary">Купить привилегию</a>
+                {% endif %}
+            </div>
+            
+            <div class="profile-card full-width">
+                <h2>📜 История покупок</h2>
+                {% if purchases %}
+                    <table class="purchase-table">
+                        <thead>
+                            <tr>
+                                <th>Привилегия</th>
+                                <th>Цена</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for purchase in purchases %}
+                            <tr>
+                                <td><strong>{{ purchase[0] }}</strong></td>
+                                <td>{{ purchase[1] }} ₽</td>
+                                <td>{{ purchase[2][:10] }}</td>
+                                <td><span class="status active">✅ Активна</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p style="color: #718096;">История покупок пуста</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-page {
+    padding: 3rem 0;
+    background: #f7fafc;
+    min-height: 80vh;
+}
+
+.profile-page h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.profile-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.profile-card h2 {
+    color: #2d3748;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.profile-info p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.privilege-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.privilege-tag {
+    background: #667eea;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.purchase-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.purchase-table th,
+.purchase-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.purchase-table th {
+    background: #f7fafc;
+    font-weight: 600;
+}
+
+.status.active {
+    color: #48bb78;
+    font-weight: 600;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a6fd8;
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
